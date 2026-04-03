@@ -1,0 +1,13 @@
+flask
+flask-cors
+groq
+langchain-groq
+python-dotenv
+langchain
+langchain-community
+langchain-text-splitters
+sentence-transformers
+faiss-cpu
+pypdf
+werkzeug</content>
+<parameter name="filePath">c:\Users\thris\FormMind\DocRAG\backend\requirements.txt

@@ -1,0 +1,40 @@
+DocRAG: A Document Search and Q&A System
+
+Overview:
+DocRAG is an intelligent system that allows users to search across multiple documents and get synthesized answers using retrieval-augmented generation (RAG). It combines document retrieval with large language model synthesis to provide accurate, context-aware responses.
+
+Key Features:
+- Multi-document support (PDF and text files)
+- Vector-based semantic search using embeddings
+- LLM-powered answer generation
+- RESTful API for easy integration
+- Simple web interface for document upload and querying
+
+Technical Stack:
+- Backend: Python Flask
+- RAG Framework: LangChain
+- Vector Store: FAISS
+- Embeddings: HuggingFace Sentence Transformers
+- LLM: Groq API (Llama 3 model)
+
+How It Works:
+1. Documents are loaded and split into chunks
+2. Chunks are embedded into vectors
+3. Vectors are stored in FAISS index
+4. User queries are embedded and searched against the index
+5. Relevant chunks are retrieved and passed to LLM with prompt
+6. LLM synthesizes a concise answer from the retrieved context
+
+Use Cases:
+- Research assistance
+- Document analysis
+- Knowledge base querying
+- Educational tools
+- Customer support automation
+
+Benefits:
+- Accurate answers grounded in document content
+- Handles large document collections
+- Fast retrieval with vector search
+- Scalable architecture
+- Easy to deploy and maintain

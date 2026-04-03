@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocRAG - Document Q&A</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .section { margin-bottom: 30px; }
+        input, button { padding: 10px; margin: 5px; }
+        #uploadForm { border: 1px solid #ccc; padding: 20px; }
+        #queryForm { border: 1px solid #ccc; padding: 20px; }
+        #answer { background: #f9f9f9; padding: 10px; min-height: 50px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DocRAG - Document Search & Q&A</h1>
+
+        <div class="section">
+            <h2>Upload Documents</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="file" id="files" name="files" multiple accept=".pdf,.txt">
+                <button type="submit">Upload & Process</button>
+            </form>
+            <div id="uploadStatus"></div>
+        </div>
+
+        <div class="section">
+            <h2>Ask a Question</h2>
+            <form id="queryForm">
+                <input type="text" id="question" placeholder="Enter your question" required>
+                <button type="submit">Ask</button>
+            </form>
+            <div id="answer"></div>
+        </div>
+
+        <div class="section">
+            <h2>Status</h2>
+            <button id="statusBtn">Check Status</button>
+            <div id="status"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:5001';
+
+        // Upload documents
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            const files = document.getElementById('files').files;
+            for (let file of files) {
+                formData.append('files', file);
+            }
+            try {
+                const response = await fetch(`${API_BASE}/ingest`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                document.getElementById('uploadStatus').textContent = result.message || result.error;
+            } catch (error) {
+                document.getElementById('uploadStatus').textContent = 'Error: ' + error.message;
+            }
+        });
+
+        // Query
+        document.getElementById('queryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const question = document.getElementById('question').value;
+            try {
+                const response = await fetch(`${API_BASE}/query`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+                const result = await response.json();
+                document.getElementById('answer').textContent = result.answer || result.error;
+            } catch (error) {
+                document.getElementById('answer').textContent = 'Error: ' + error.message;
+            }
+        });
+
+        // Status
+        document.getElementById('statusBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch(`${API_BASE}/status`);
+                const result = await response.json();
+                document.getElementById('status').textContent = `Documents: ${result.documents}, Ready: ${result.ready}`;
+            } catch (error) {
+                document.getElementById('status').textContent = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

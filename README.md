@@ -84,8 +84,6 @@ DocRAG/
 
 ## Demo
 
-[Add demo video link here]
+[https://drive.google.com/file/d/18VGtCH9T0K93ENn9drNdazIw4S26ysOr/view?usp=sharing]
 
-## License
 
-MIT License
